@@ -16,17 +16,18 @@ A TUI (Terminal User Interface) reading companion with AI chat integration, buil
 - Document context in prompts
 - Token usage tracking
 
-🚧 **Phase 3: Document Navigation** (Planned)
-- PDF parsing support
-- Enhanced search functionality
+✅ **Phase 3: Document Navigation** (Complete)
+- PDF parsing support (.pdf and .txt files)
+- Automatic text extraction from PDFs
+- Unified chunking for both formats
 
 🚧 **Phase 4: Persistence** (Planned)
 - SQLite session storage
 - Save/resume reading sessions
 
 🚧 **Phase 5: Advanced Features** (Planned)
+- Enhanced search functionality within documents
 - Export conversations to markdown
-- Multi-format document support
 
 ## Installation
 
@@ -52,13 +53,17 @@ Get your API key from: https://console.anthropic.com/settings/keys
 
 ### Development mode:
 ```bash
+# Text file
 npm run dev sample.txt
+
+# PDF file
+npm run dev document.pdf
 ```
 
 ### Build and run:
 ```bash
 npm run build
-npm start sample.txt
+npm start document.pdf
 ```
 
 ## Commands
@@ -71,11 +76,15 @@ npm start sample.txt
 
 ## How to Use
 
-1. Open a text file with the application
+1. Open a text or PDF file with the application
 2. Read the current page in the left pane
 3. Chat with the AI about the content in the right pane
 4. Navigate through pages using commands
 5. The AI has context of your current page and the full document
+
+**Supported file formats:**
+- `.txt` - Plain text files
+- `.pdf` - PDF documents (text extraction)
 
 ## Architecture
 
@@ -96,8 +105,8 @@ reading-companion/
 - **Ink** - React for CLI interfaces
 - **Anthropic SDK** - Claude AI integration
 - **TypeScript** - Type safety
+- **PDF.js (pdfjs-dist)** - PDF text extraction
 - **Better-sqlite3** - Local database (planned)
-- **pdf-parse** - PDF support (planned)
 
 ## License
 
