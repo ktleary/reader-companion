@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.env
+*.db
+*.sqlite
+.DS_Store
+.claude
+medium-is-message-marshall-mcluhan.pdf
+sample.txt
